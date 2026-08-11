@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import useScrollReveal from './hooks/useScrollReveal';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
@@ -26,6 +27,9 @@ export default function App() {
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [bookingNotice, setBookingNotice] = useState(null);
+
+  // Staggered scroll-reveal animations across every section
+  useScrollReveal();
 
   const handleNavigate = (sectionId) => {
     setActiveSection(sectionId);
